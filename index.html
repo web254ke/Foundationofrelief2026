@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOUNDATION OF RELIEF Funds</title>
+    <style>
+        :root {
+            --primary-color: #008751;
+            --secondary-color: #ffd700;
+            --dark-color: #1a252f;
+            --light-color: #ffffff;
+            --gradient: linear-gradient(135deg, #008751 0%, #004d2e 100%);
+            --text-muted: #555;
+            --border-light: #e0e0e0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .money-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .money-item {
+            position: absolute;
+            font-size: 24px;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        .header {
+            width: 100%;
+            max-width: 700px;
+            background: var(--gradient);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 700px;
+            height: 170px;
+            object-fit: cover;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--light-color);
+            padding: 30px 25px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        select,
+        input[type="text"],
+        input[type="number"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fafafa;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary-color);
+            background: #fff;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .radio-label {
+            background: #f8faf9;
+            border: 2px solid #eef2f0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .radio-label:hover {
+            background: #edf7f3;
+            border-color: var(--primary-color);
+        }
+
+        .radio-label input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+            flex-shrink: 0;
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 135, 81, 0.3);
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 135, 81, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+
+        .congrats-card {
+            background: #e8f5e9;
+            border-left: 6px solid var(--primary-color);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            font-style: normal;
+            line-height: 1.7;
+            font-size: 0.98rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            font-size: 0.75rem;
+            color: #aaa;
+            padding: 0 4px;
+        }
+
+        .step-dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #777;
+            transition: 0.3s;
+        }
+
+        .step-dot.active-dot {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="money-container" id="moneyContainer"></div>
+
+    <div class="header">
+        <h1>🏦 FOUNDATION OF RELIEF</h1>
+        <p>Empowering Communities · Financial Security · Global Relief</p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=700&q=80" alt="Happy People Success" class="hero-img">
+
+    <div class="container">
+        <form id="grantForm" onsubmit="event.preventDefault();">
+
+            <!-- Step 1: Country -->
+            <div class="step active" id="step1">
+                <p class="question-title">✔️ Which country are you coming from? <br><span style="font-weight:400;font-size:0.9rem;">Unatoka nchi gani?</span></p>
+                <select id="country" onchange="handleCountryChange()" required>
+                    <option value="" disabled selected>-- Select Country --</option>
+                    <option value="Zambia">Zambia 🇿🇲</option>
+                    <option value="Uganda">Uganda 🇺🇬</option>
+                    <option value="SouthSudan">South Sudan 🇸🇸</option>
+                    <option value="Cameroon">Cameroon 🇨🇲</option>
+                    <option value="Kenya">Kenya 🇰🇪</option>
+                    <option value="Tanzania">Tanzania 🇹🇿</option>
+                    <option value="Botswana">Botswana 🇧🇼</option>
+                </select>
+                <button type="button" class="btn" onclick="nextStep(1)">Next / Endelea</button>
+            </div>
+
+            <!-- Step 2: Ready Check -->
+            <div class="step" id="step2">
+                <p class="question-title" id="q2-text">📌 Greetings. Thank you for contacting FOUNDATION OF RELIEF funds... Let me know if you are ready to answer a few questions before receiving our Funds?</p>
+                <div class="radio-group" id="q2-options">
+                    <label class="radio-label"><input type="radio" name="ready" value="Yes" required> <span class="opt-yes">Yes</span></label>
+                    <label class="radio-label"><input type="radio" name="ready" value="No"> <span class="opt-no">No</span></label>
+                </div>
+                <button type="button" class="btn" onclick="nextStep(2)">Next</button>
+            </div>
+
+            <!-- Step 3: Source -->
+            <div class="step" id="step3">
+                <p class="question-title" id="q3-text">📌 Where did you hear about the FOUNDATION OF RELIEF FUNDS?</p>
+                <div class="radio-group" id="q3-options">
+                    <label class="radio-label"><input type="radio" name="source" value="PERSONAL RECOMMENDATION" required> <span>1: PERSONAL RECOMMENDATION</span></label>
+                    <label class="radio-label"><input type="radio" name="source" value="SOCIAL NETWORK"> <span>2: SOCIAL NETWORK</span></label>
+                    <label class="radio-label"><input type="radio" name="source" value="BROADCASTING OF NEWS"> <span>3: BROADCASTING OF NEWS</span></label>
+                    <label class="radio-label"><input type="radio" name="source" value="OTHER"> <span>4: OTHER</span></label>
+                </div>
+                <button type="button" class="btn" onclick="nextStep(3)">Next</button>
+            </div>
+
+            <!-- Step 4: First Time -->
+            <div class="step" id="step4">
+                <p class="question-title" id="q4-text">📌 Is it your first time participating in FOUNDATION OF RELIEF FUND PROGRAM?</p>
+                <div class="radio-group" id="q4-options">
+                    <label class="radio-label"><input type="radio" name="first_time" value="Yes" required> <span class="opt-yes">1. Yes</span></label>
+                    <label class="radio-label"><input type="radio" name="first_time" value="No"> <span class="opt-no">2. No</span></label>
+                </div>
+                <button type="button" class="btn" onclick="nextStep(4)">Next</button>
+            </div>
+
+            <!-- Step 5: Intent -->
+            <div class="step" id="step5">
+                <p class="question-title" id="q5-text">📌 Regarding our FOUNDATION OF RELIEF FUNDS, what do you intend to do with the funds?</p>
+                <div class="radio-group" id="q5-options">
+                    <label class="radio-label"><input type="radio" name="intent" value="INVESTMENT" required> <span class="opt-i1">1. INVESTMENT</span></label>
+                    <label class="radio-label"><input type="radio" name="intent" value="COVER EMERGENCY EXPENSES"> <span class="opt-i2">2. COVER EMERGENCY EXPENSES</span></label>
+                    <label class="radio-label"><input type="radio" name="intent" value="CONSOLIDATE DEBT"> <span class="opt-i3">3. CONSOLIDATE DEBT</span></label>
+                    <label class="radio-label"><input type="radio" name="intent" value="SCHOOL FEES"> <span class="opt-i4">4. SCHOOL FEES</span></label>
+                    <label class="radio-label"><input type="radio" name="intent" value="BUSINESS"> <span class="opt-i5">5. BUSINESS</span></label>
+                    <label class="radio-label"><input type="radio" name="intent" value="Other"> <span class="opt-i6">6. Other</span></label>
+                </div>
+                <button type="button" class="btn" onclick="nextStep(5)">Next</button>
+            </div>
+
+            <!-- Step 6: Occupation -->
+            <div class="step" id="step6">
+                <p class="question-title" id="q6-text">📌 What is your occupation?</p>
+                <select id="occupation" required>
+                    <option value="" disabled selected id="q6-select-prompt">-- Select Occupation --</option>
+                    <option value="Accountant">1. 🎯 Accountant</option>
+                    <option value="Businessperson/Salesperson">2. 🎯 Businessperson/Salesperson</option>
+                    <option value="Farmer">3. 🎯 Farmer</option>
+                    <option value="Student">4. 🎯 Student</option>
+                    <option value="Teacher">5. 🎯 Teacher</option>
+                    <option value="Doctor">6. 🎯 Doctor</option>
+                    <option value="Engineer">7. 🎯 Engineer</option>
+                    <option value="Lawyer">8. 🎯 Lawyer</option>
+                    <option value="Waiter">9. 🎯 Waiter</option>
+                    <option value="Homeworker">10. 🎯 Homeworker</option>
+                    <option value="Self employed">11. 🎯 Self employed</option>
+                    <option value="Retired">12. 🎯 Retired</option>
+                    <option value="Others">13. 🎯 Others</option>
+                </select>
+                <button type="button" class="btn" onclick="nextStep(6)">Next</button>
+            </div>
+
+            <!-- Step 7: Personal Details -->
+            <div class="step" id="step7">
+                <p class="question-title" id="q7-text">📌 Thanks for your answers ✅ Please verify your details as follows:</p>
+                <input type="text" id="user_name" placeholder="Full Name / Jina Kamili" required>
+                <input type="number" id="user_age" placeholder="Age / Umri" required>
+                <input type="text" id="user_phone" placeholder="Phone Number / Nambari ya Simu" required>
+                <input type="email" id="user_email" placeholder="Email Address / Barua Pepe" required>
+                <p style="margin-top:10px; font-weight:bold;" id="lbl-referred">Who referred you? (Optional)</p>
+                <select id="referrer">
+                    <option value="None" selected>None</option>
+                    <option value="Friend">Friend</option>
+                    <option value="Social Media Ad">Social Media Ad</option>
+                    <option value="Officer">Foundation Representative</option>
+                </select>
+                <button type="button" class="btn" onclick="setupCountryPackageStep()">Next</button>
+            </div>
+
+            <!-- Step 8: Package Selection -->
+            <div class="step" id="step8">
+                <p class="question-title" id="package-title">Select Your Package</p>
+                <select id="package-dropdown" required></select>
+                <div class="badge" id="package-note"></div>
+                <button type="button" class="btn" onclick="nextStep(8)">Next</button>
+            </div>
+
+            <!-- Step 9: Confirmation (Ready / Not Ready) -->
+            <div class="step" id="step9">
+                <div class="congrats-card" id="congrats-text"></div>
+                <div class="radio-group">
+                    <label class="radio-label"><input type="radio" name="status_ready" value="READY" required> <span id="lbl-ready">READY</span></label>
+                    <label class="radio-label"><input type="radio" name="status_ready" value="NOT READY"> <span id="lbl-notready">NOT READY</span></label>
+                </div>
+                <button type="button" class="btn" onclick="nextStep(9)">Next</button>
+            </div>
+
+            <!-- Step 10: Payment Network -->
+            <div class="step" id="step10">
+                <p class="question-title" id="q10-title">Which line are you using to pay your TAX FEE?</p>
+                <p style="font-size:0.9rem; color:#666; margin-bottom:10px;" id="q10-subtitle"></p>
+                <div class="radio-group" id="payment-lines"></div>
+                <button type="button" class="btn" onclick="finalizeAndSubmit()">Submit & Continue to WhatsApp</button>
+            </div>
+
+        </form>
+        <div class="footer-note">© Foundation of Relief — Transparent relief support</div>
+    </div>
+
+    <script>
+        // ---------- PACKAGE DATA ----------
+        const packages = {
+            Zambia: {
+                currency: "ZMW",
+                note: "NB: 9, 10, 11 and 12 is credited to your BANK ACCOUNT.",
+                options: [
+                    { val: "15000_399", text: "To get ZMW 15,000 - fee is ZMW 399", grant: "15,000", fee: "399" },
+                    { val: "18000_599", text: "To get ZMW 18,000 - fee is ZMW 599", grant: "18,000", fee: "599" },
+                    { val: "23000_999", text: "To get ZMW 23,000 - fee is ZMW 999", grant: "23,000", fee: "999" },
+                    { val: "35000_1999", text: "To get ZMW 35,000 - fee is ZMW 1,999", grant: "35,000", fee: "1,999" },
+                    { val: "42000_2299", text: "To get ZMW 42,000 - fee is ZMW 2,299", grant: "42,000", fee: "2,299" },
+                    { val: "50000_2699", text: "To get ZMW 50,000 - fee is ZMW 2,699", grant: "50,000", fee: "2,699" },
+                    { val: "58000_3299", text: "To get ZMW 58,000 - fee is ZMW 3,299", grant: "58,000", fee: "3,299" },
+                    { val: "68000_3999", text: "To get ZMW 68,000 - fee is ZMW 3,999", grant: "68,000", fee: "3,999" },
+                    { val: "74000_4499", text: "To get ZMW 74,000 - fee is ZMW 4,499", grant: "74,000", fee: "4,499" },
+                    { val: "82000_5299", text: "To get ZMW 82,000 - fee is ZMW 5,299", grant: "82,000", fee: "5,299" },
+                    { val: "92000_5999", text: "To get ZMW 92,000 - fee is ZMW 5,999", grant: "92,000", fee: "5,999" },
+                    { val: "100000_6499", text: "To get ZMW 100,000 - fee is ZMW 6,499", grant: "100,000", fee: "6,499" }
+                ],
+                lines: ["MTN", "AIRTEL", "Other"]
+            },
+            Uganda: {
+                currency: "Ugx",
+                note: "Which grants are you capable of paying its tax fee?",
+                options: [
+                    { val: "3599000_100950", text: "1. Ugx.3,599,000 .fee. Ugx.100,950", grant: "3,599,000", fee: "100,950" },
+                    { val: "4100000_205999", text: "2. Ugx.4,100,000 .fee. Ugx.205,999", grant: "4,100,000", fee: "205,999" },
+                    { val: "6000000_310999", text: "3. Ugx.6,000,000 .fee. Ugx.310,999", grant: "6,000,000", fee: "310,999" },
+                    { val: "8237000_410999", text: "4. Ugx.8,237,000 .fee. Ugx.410,999", grant: "8,237,000", fee: "410,999" },
+                    { val: "10237000_500999", text: "5. Ugx.10,237,000 .fee. Ugx.500,999", grant: "10,237,000", fee: "500,999" },
+                    { val: "12237000_810000", text: "6. Ugx.12,237,000 .fee. Ugx.810,000", grant: "12,237,000", fee: "810,000" },
+                    { val: "14700000_999000", text: "7. Ugx.14,700,000 .fee. Ugx.999,000", grant: "14,700,000", fee: "999,000" },
+                    { val: "16800000_1500099", text: "8. Ugx.16,800,000 .fee. Ugx.1,500,999", grant: "16,800,000", fee: "1,500,999" }
+                ],
+                lines: ["MTN", "AIRTEL", "Other"]
+            },
+            SouthSudan: {
+                currency: "SSP",
+                note: "Which of the awards below are you capable of paying its tax fee?",
+                options: [
+                    { val: "1690000_300000", text: "1. Fee SSP 300,000 to get SSP 1,690,000", grant: "1,690,000", fee: "300,000" },
+                    { val: "2100000_400000", text: "2. Fee SSP 400,000 to get SSP 2,100,000", grant: "2,100,000", fee: "400,000" },
+                    { val: "4273030_500000", text: "3. Fee SSP 500,000 to get SSP 4,273,030", grant: "4,273,030", fee: "500,000" },
+                    { val: "5524220_600000", text: "4. Fee SSP 600,000 to get SSP 5,524,220", grant: "5,524,220", fee: "600,000" },
+                    { val: "8654400_700000", text: "5. Fee SSP 700,000 to get SSP 8,654,400", grant: "8,654,400", fee: "700,000" },
+                    { val: "10000000_800000", text: "6. Fee SSP 800,000 to get SSP 10,000,000", grant: "10,000,000", fee: "800,000" }
+                ],
+                lines: ["M-pesa shop", "Dahabshil", "Mobile money transfer", "M📱Gurush", "Other"],
+                subtext: "Is there any of these nearby you..."
+            },
+            Cameroon: {
+                currency: "XAF",
+                note: "International Foundation of Relief Fund: Grant Categories and revenue Fees",
+                options: [
+                    { val: "550000_15000", text: "1. 15,000 XAF fee for 550,000 XAF Grant", grant: "550,000", fee: "15,000" },
+                    { val: "750000_20000", text: "2. 20,000 XAF fee for 750,000 XAF Grant", grant: "750,000", fee: "20,000" },
+                    { val: "950000_40000", text: "3. 40,000 XAF fee for 950,000 XAF Grant", grant: "950,000", fee: "40,000" },
+                    { val: "1000000_50000", text: "4. 50,000 XAF fee for 1,000,000 XAF Grant", grant: "1,000,000", fee: "50,000" },
+                    { val: "1150000_60000", text: "5. 60,000 XAF fee for 1,150,000 XAF Grant", grant: "1,150,000", fee: "60,000" },
+                    { val: "1750000_65000", text: "6. 65,000 XAF fee for 1,750,000 XAF Grant", grant: "1,750,000", fee: "65,000" },
+                    { val: "2050000_70000", text: "7. 70,000 XAF fee for 2,050,000 XAF Grant", grant: "2,050,000", fee: "70,000" },
+                    { val: "3500000_80000", text: "8. 80,000 XAF fee for 3,500,000 XAF Grant", grant: "3,500,000", fee: "80,000" },
+                    { val: "3900000_90000", text: "9. 90,000 XAF fee for 3,900,000 XAF Grant", grant: "3,900,000", fee: "90,000" },
+                    { val: "4050000_100000", text: "10. 100,000 XAF fee for 4,050,000 XAF Grant", grant: "4,050,000", fee: "100,000" },
+                    { val: "4750000_110000", text: "11. 110,000 XAF fee for 4,750,000 XAF Grant", grant: "4,750,000", fee: "110,000" },
+                    { val: "5500000_120000", text: "12. 120,000 XAF fee for 5,500,000 XAF Grant", grant: "5,500,000", fee: "120,000" }
+                ],
+                lines: ["MTN Mobile Money", "Orange Money", "Other"]
+            },
+            Kenya: {
+                currency: "KSH",
+                note: "N/B: IF YOU WISH TO ACTIVATE SELECT YOUR LIMIT FOR SATISFACTION ✅",
+                options: [
+                    { val: "65000_1590", text: "65,000/- tax fee...is Ksh1,590", grant: "65,000", fee: "1,590" },
+                    { val: "95000_1990", text: "95,000/- tax fee...IS KSH1,990", grant: "95,000", fee: "1,990" },
+                    { val: "125000_2990", text: "125,000/- tax fee.. IS KSH2,990", grant: "125,000", fee: "2,990" },
+                    { val: "150000_3990", text: "150,000/- tax fee..IS KSH3,990", grant: "150,000", fee: "3,990" },
+                    { val: "175000_4990", text: "175,000/- tax fee...IS KSH4,990", grant: "175,000", fee: "4,990" },
+                    { val: "200000_5990", text: "200,000/- tax fee...IS KSH5,990", grant: "200,000", fee: "5,990" },
+                    { val: "250000_6990", text: "250,000/- tax fee..IS KSH6,990", grant: "250,000", fee: "6,990" },
+                    { val: "300000_7990", text: "300,000/-tax fee..IS KSH7,990", grant: "300,000", fee: "7,990" },
+                    { val: "350000_8990", text: "350,000/-tax fee..IS KSH8,990", grant: "350,000", fee: "8,990" },
+                    { val: "400000_9990", text: "400,000/-tax fee..IS KSH9,990", grant: "400,000", fee: "9,990" },
+                    { val: "450000_10990", text: "450,000/-tax fee..IS KSH10,990", grant: "450,000", fee: "10,990" },
+                    { val: "500000_11990", text: "500,000/-tax fee..IS KSH11,990", grant: "500,000", fee: "11,990" },
+                    { val: "550000_12990", text: "550,000/-tax fee..IS KSH12,990", grant: "550,000", fee: "12,990" },
+                    { val: "600000_13990", text: "600,000/-.tax fee.IS KSH13,990", grant: "600,000", fee: "13,990" },
+                    { val: "650000_14990", text: "650,000/-.tax fee.IS KSH14,990", grant: "650,000", fee: "14,990" },
+                    { val: "750000_15990", text: "750,000/tax fee...IS KSH15,990", grant: "750,000", fee: "15,990" },
+                    { val: "800000_16990", text: "800,000/-.tax fee.IS KSH16,990", grant: "800,000", fee: "16,990" },
+                    { val: "850000_17990", text: "850,000/-.tax fee.IS KSH17,990", grant: "850,000", fee: "17,990" },
+                    { val: "900000_18990", text: "900,000/-tax fee..IS KSH18,990", grant: "900,000", fee: "18,990" },
+                    { val: "950000_19990", text: "950,000/-tax fee..IS KSH19,990", grant: "950,000", fee: "19,990" },
+                    { val: "1000000_20990", text: "1,000,000/-tax fee..IS KSH20,990", grant: "1,000,000", fee: "20,990" }
+                ],
+                lines: ["M-PESA", "Airtel Money", "T-Kash", "Other"]
+            },
+            Tanzania: {
+                currency: "TSH",
+                note: "Chagua kiwango unachokihitaji kwa usahihi",
+                options: [
+                    { val: "2464000_55000", text: "1. 2,464,000/- ada..ni Tsh.55,000", grant: "2,464,000", fee: "55,000" },
+                    { val: "4464000_85000", text: "2. 4,464,000/- ada..ni TSH. 85,000", grant: "4,464,000", fee: "85,000" },
+                    { val: "6464000_115000", text: "3. 6,464,000/- ada ni TSH..115,000", grant: "6,464,000", fee: "115,000" },
+                    { val: "8464000_135000", text: "4. 8,464,000/- ada..ni TSH 135,000", grant: "8,464,000", fee: "135,000" },
+                    { val: "10464000_155000", text: "5. 10,464,000/- ada..ni TSH155,000", grant: "10,464,000", fee: "155,000" },
+                    { val: "12464000_195000", text: "6. 12,464,000/.ada..ni TSH195,000", grant: "12,464,000", fee: "195,000" }
+                ],
+                lines: ["Tigo Pesa", "Airtel Money", "Vodacom M-Pesa", "Nyingine"]
+            },
+            Botswana: {
+                currency: "P",
+                note: "🎊 Congratulation you win P12,700 - P82,700 in our Promotional humanitarian award Enterprises",
+                options: [
+                    { val: "12700_153", text: "1. P12,700 - fee..is P153", grant: "12,700", fee: "153" },
+                    { val: "27000_288", text: "2. P27,000 - fee..is P288", grant: "27,000", fee: "288" },
+                    { val: "37100_459", text: "3. P37,100 - fee..is P459", grant: "37,100", fee: "459" },
+                    { val: "59000_659", text: "4. P59,000 - fee..is P659", grant: "59,000", fee: "659" },
+                    { val: "70100_813", text: "5. P70,100 - fee..is P813", grant: "70,100", fee: "813" },
+                    { val: "82700_1388", text: "6. P82,700 - fee..is P1388", grant: "82,700", fee: "1,388" }
+                ],
+                lines: ["Orange Money", "Mukuru Swift", "Bank Transfer", "Other"]
+            }
+        };
+
+        // ---------- LANGUAGE SWITCH ----------
+        function handleCountryChange() {
+            const country = document.getElementById('country').value;
+            if (country === "Tanzania") {
+                document.getElementById('q2-text').innerText = "📌 Salamu. Asante kwa kuwasiliana na FOUNDATION OF RELIEF funds (FOR). Mipango yetu inafadhiliwa na michango ya hiari kutoka kwa serikali, taasisi, sekta binafsi na watu binafsi ili kuhakikisha tunakidhi mahitaji ya kila mtu mwenye kipato cha chini. Je, uko tayari kujibu maswali machache kabla ya kupokea Fedha zetu?";
+                document.querySelectorAll('.opt-yes').forEach(el => el.innerText = "Ndiyo");
+                document.querySelectorAll('.opt-no').forEach(el => el.innerText = "Hapana");
+                document.getElementById('q3-text').innerText = "📌 Ulipata wapi taarifa kuhusu FOUNDATION OF RELIEF FUNDS?";
+                const q3Labels = document.querySelectorAll('#q3-options .radio-label span');
+                if (q3Labels.length >= 4) {
+                    q3Labels[0].innerText = "1: MAPENDEKEZO BINAFSI";
+                    q3Labels[1].innerText = "2: MTANDAO WA KIJAMII";
+                    q3Labels[2].innerText = "3: UTANGAZAJI WA HABARI";
+                    q3Labels[3].innerText = "4 NYINGINE";
+                }
+                document.getElementById('q4-text').innerText = "📌 Je, ni mara yako ya kwanza kushiriki katika FOUNDATION RELIEF FUNDING PROGRAM?";
+                document.getElementById('q5-text').innerText = "📌 Kuhusiana na FEDHA zetu za FOUNDATION OF RELIEF, unakusudia kufanya nini nazo?";
+                const iLabels = document.querySelectorAll('.opt-i1, .opt-i2, .opt-i3, .opt-i4, .opt-i5, .opt-i6');
+                if (iLabels.length >= 6) {
+                    iLabels[0].innerText = "1. UWEKEZAJI";
+                    iLabels[1].innerText = "2. GHARAMA ZA HARAKA / DHARURA";
+                    iLabels[2].innerText = "3. KULIPA MADENI";
+                    iLabels[3].innerText = "4. ADA YA SHULE";
+                    iLabels[4].innerText = "5. BIASHARA";
+                    iLabels[5].innerText = "6. Nyingine";
+                }
+                document.getElementById('q6-text').innerText = "📌 Kazi yako ni nini?";
+                document.getElementById('q6-select-prompt').innerText = "-- Chagua Kazi Yako --";
+                document.getElementById('q7-text').innerText = "📌 Ahsante kwa majibu yako ✅ Tafadhali thibitisha maelezo yako kama ifuatavyo:";
+                document.getElementById('lbl-referred').innerText = "Nani aliyekuelekeza hapa? (Sio lazima)";
+            } else {
+                // Reset to English
+                document.getElementById('q2-text').innerText = "📌 Greetings. Thank you for contacting FOUNDATION OF RELIEF funds... Let me know if you are ready to answer a few questions before receiving our Funds?";
+                document.querySelectorAll('.opt-yes').forEach(el => el.innerText = "Yes");
+                document.querySelectorAll('.opt-no').forEach(el => el.innerText = "No");
+                document.getElementById('q3-text').innerText = "📌 Where did you hear about the FOUNDATION OF RELIEF FUNDS?";
+                const q3Labels = document.querySelectorAll('#q3-options .radio-label span');
+                if (q3Labels.length >= 4) {
+                    q3Labels[0].innerText = "1: PERSONAL RECOMMENDATION";
+                    q3Labels[1].innerText = "2: SOCIAL NETWORK";
+                    q3Labels[2].innerText = "3: BROADCASTING OF NEWS";
+                    q3Labels[3].innerText = "4 OTHER";
+                }
+                document.getElementById('q4-text').innerText = "📌 Is it your first time participating in FOUNDATION OF RELIEF FUND PROGRAM?";
+                document.getElementById('q5-text').innerText = "📌 Regarding our FOUNDATION OF RELIEF FUNDS, what do you intend to do with the funds?";
+                const iLabels = document.querySelectorAll('.opt-i1, .opt-i2, .opt-i3, .opt-i4, .opt-i5, .opt-i6');
+                if (iLabels.length >= 6) {
+                    iLabels[0].innerText = "1. INVESTMENT";
+                    iLabels[1].innerText = "2. COVER EMERGENCY EXPENSES";
+                    iLabels[2].innerText = "3. CONSOLIDATE DEBT";
+                    iLabels[3].innerText = "4. SCHOOL FEES";
+                    iLabels[4].innerText = "5. BUSINESS";
+                    iLabels[5].innerText = "6. Other";
+                }
+                document.getElementById('q6-text').innerText = "📌 What is your occupation?";
+                document.getElementById('q6-select-prompt').innerText = "-- Select Occupation --";
+                document.getElementById('q7-text').innerText = "📌 Thanks for your answers ✅ Please verify your details as follows:";
+                document.getElementById('lbl-referred').innerText = "Who referred you?(Optional)";
+            }
+        }
+
+        // ---------- STEP NAVIGATION ----------
+        function nextStep(currentStepNum) {
+            const currentStepEl = document.getElementById(`step${currentStepNum}`);
+            const requiredInputs = currentStepEl.querySelectorAll('input[required], select[required]');
+
+            for (let input of requiredInputs) {
+                if (input.type === 'radio') {
+                    const name = input.name;
+                    const checked = currentStepEl.querySelector(`input[name="${name}"]:checked`);
+                    if (!checked) {
+                        alert("Please select an option to continue / Tafadhali chagua jibu moja kuendelea.");
+                        return;
+                    }
+                } else if (!input.value) {
+                    alert("Please fill in or select the required field / Tafadhali jaza nafasi iliyoachwa wazi.");
+                    return;
+                }
+            }
+
+            currentStepEl.classList.remove('active');
+            document.getElementById(`step${currentStepNum + 1}`).classList.add('active');
+        }
+
+        // ---------- PACKAGE SETUP ----------
+        function setupCountryPackageStep() {
+            const currentStepEl = document.getElementById('step7');
+            const inputs = currentStepEl.querySelectorAll('input');
+            for (let i of inputs) {
+                if (!i.value) { alert("Please complete your personal information details."); return; }
+            }
+
+            const country = document.getElementById('country').value;
+            const targetPackage = packages[country];
+            if (!targetPackage) {
+                alert("Please select a valid country first.");
+                return;
+            }
+
+            const dropdown = document.getElementById('package-dropdown');
+            dropdown.innerHTML = `<option value="" disabled selected>${country === 'Tanzania' ? '-- Chagua Kifurushi --' : '-- Choose Package --'}</option>`;
+            targetPackage.options.forEach(opt => {
+                dropdown.innerHTML += `<option value="${opt.val}" data-grant="${opt.grant}" data-fee="${opt.fee}">${opt.text}</option>`;
+            });
+
+            if (country === 'Tanzania') {
+                document.getElementById('package-title').innerText = "Je, ni Pesa zipi za Michango unaweza kulipa ada yake ya kuwezesha?";
+            } else if (country === 'Botswana') {
+                document.getElementById('package-title').innerText = "🎊 Congratulation! Select your Promotional award package:";
+            } else {
+                document.getElementById('package-title').innerText = "🎊 Thank you for choosing grants from FOUNDATION OF RELIEF. Select your Choice:";
+            }
+            document.getElementById('package-note').innerText = targetPackage.note;
+
+            currentStepEl.classList.remove('active');
+            document.getElementById('step8').classList.add('active');
+        }
+
+        // ---------- PACKAGE CHANGE LISTENER ----------
+        document.getElementById('package-dropdown').addEventListener('change', function() {
+            const selectedOpt = this.options[this.selectedIndex];
+            if (!selectedOpt || !selectedOpt.getAttribute('data-grant')) return;
+
+            const grant = selectedOpt.getAttribute('data-grant');
+            const fee = selectedOpt.getAttribute('data-fee');
+            const country = document.getElementById('country').value;
+            const currency = packages[country]?.currency || '';
+
+            const congratsBox = document.getElementById('congrats-text');
+
+            if (country === 'Tanzania') {
+                congratsBox.innerHTML = `💥 <strong>Hongera</strong>, unastahili kupokea <strong>${currency} ${grant}</strong>.<br><br>Fedha hizi ni kutoka kwa Wakfu wa FOUNDATION OF RELIEF kusaidia watu wetu ambao lazima wanaopokea mapato ya chini. Mipango yetu inafadhiliwa na wafadhili binafsi, wakfu, biashara na taasisi. Tunatumai unafahamu kuwa ingekugharimu ada ya ushuru ya <strong>${currency}. ${fee}</strong> ili maelezo yako yaandikwe kwenye mfumo wetu. Hii ni malipo ya mapema kila wakati. Tujulishe ukiwa tayari ili tuendelee.`;
+                document.getElementById('lbl-ready').innerText = "1. TAYARI";
+                document.getElementById('lbl-notready').innerText = "2. SIO TAYARI";
+            } else {
+                congratsBox.innerHTML = `☑️ <strong>CONGRATULATIONS</strong>, you're eligible to receive <strong>${currency} ${grant}</strong>.<br><br>These funds are from FOUNDATION OF RELIEF to support individuals and families. Our programs are funded by individual donors, foundations, businesses, and institutions. We hope you are aware that it would cost you a registration/tax fee of <strong>${currency} ${fee}</strong> for your details to be entered into our system. This is always prepay. Let us know if you are ready so that we can proceed.`;
+                document.getElementById('lbl-ready').innerText = "1. READY";
+                document.getElementById('lbl-notready').innerText = "2. NOT READY";
+            }
+
+            // Update payment lines
+            const lineTitle = document.getElementById('q10-title');
+            const lineSubtitle = document.getElementById('q10-subtitle');
+            if (country === 'Tanzania') {
+                lineTitle.innerText = "☑️ Unatumia laini gani kulipa ada?";
+                lineSubtitle.innerText = "";
+            } else if (country === 'SouthSudan') {
+                lineTitle.innerText = "Here are the payment network and agents to pay its revenue/tax from:";
+                lineSubtitle.innerText = packages[country]?.subtext || "";
+            } else {
+                lineTitle.innerText = "☑️ Which line are you using to pay your TAX FEE?";
+                lineSubtitle.innerText = "";
+            }
+
+            const lineContainer = document.getElementById('payment-lines');
+            lineContainer.innerHTML = "";
+            const lines = packages[country]?.lines || ["Other"];
+            lines.forEach((line, index) => {
+                lineContainer.innerHTML += `
+                    <label class="radio-label">
+                        <input type="radio" name="payment_network" value="${line}" required>
+                        <span>${index + 1}. 📌 ${line}</span>
+                    </label>
+                `;
+            });
+        });
+
+        // ---------- FINAL SUBMIT ----------
+        function finalizeAndSubmit() {
+            const selectedNetwork = document.querySelector('input[name="payment_network"]:checked');
+            if (!selectedNetwork) { alert("Please select your network payment line option."); return; }
+
+            const name = document.getElementById('user_name').value;
+            const age = document.getElementById('user_age').value;
+            const phone = document.getElementById('user_phone').value;
+            const email = document.getElementById('user_email').value;
+            const country = document.getElementById('country').value;
+
+            const packageEl = document.getElementById('package-dropdown');
+            const selectedOpt = packageEl.options[packageEl.selectedIndex];
+            if (!selectedOpt || !selectedOpt.getAttribute('data-grant')) {
+                alert("Please select a package.");
+                return;
+            }
+
+            const grant = selectedOpt.getAttribute('data-grant');
+            const fee = selectedOpt.getAttribute('data-fee');
+            const currency = packages[country]?.currency || '';
+
+            const message = `Hello, I have completed registration on the portal.\n\n` +
+                `*Applicant Profile Details:*\n` +
+                `🎯 Name: ${name}\n` +
+                `🎯 Age: ${age}\n` +
+                `🎯 Phone: ${phone}\n` +
+                `🎯 Email: ${email}\n` +
+                `🎯 Country: ${country}\n\n` +
+                `*Package Chosen:*\n` +
+                `💰 Grant Limit: ${currency} ${grant}\n` +
+                `💳 Required Fee: ${currency} ${fee}\n` +
+                `📲 Payment Line Platform: ${selectedNetwork.value}\n\n` +
+                `I am fully READY to pay my fee immediately. Please guide me on how to proceed with payment execution.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/254106769966?text=${encodedMessage}`;
+            window.location.href = whatsappUrl;
+        }
+
+        // ---------- FALLING MONEY BACKGROUND ----------
+        function createMoneyBackground() {
+            const container = document.getElementById('moneyContainer');
+            const icons = ['💵', '🪙', '$', '💸', '💰', '💶', '💷'];
+            for (let i = 0; i < 45; i++) {
+                const item = document.createElement('div');
+                item.className = 'money-item';
+                item.innerText = icons[Math.floor(Math.random() * icons.length)];
+                item.style.left = `${Math.random() * 100}vw`;
+                item.style.animationDuration = `${Math.random() * 6 + 4}s`;
+                item.style.animationDelay = `${Math.random() * 6}s`;
+                item.style.fontSize = `${Math.random() * 18 + 14}px`;
+                container.appendChild(item);
+            }
+        }
+        createMoneyBackground();
+    </script>
+</body>
+</html>
+```
